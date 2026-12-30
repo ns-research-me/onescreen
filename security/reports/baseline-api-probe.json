@@ -1,0 +1,67 @@
+{
+  "target": "9b17a1aa8d47a0df25d8c4370690d90d87b8cef0",
+  "timestamp": "2026-12-23T18:20:57.821Z",
+  "results": [
+    {
+      "name": "cors_evil_origin",
+      "survivor": true,
+      "status": 200,
+      "acao": "*"
+    },
+    {
+      "name": "security_headers_missing",
+      "survivor": true,
+      "missing": [
+        "x-content-type-options",
+        "x-frame-options",
+        "referrer-policy",
+        "content-security-policy"
+      ]
+    },
+    {
+      "name": "javascript_deeplink_and_poster",
+      "survivor": true,
+      "posterUrl": "https://evil.example/poster.png",
+      "urls": [
+        "javascript:alert(document.domain)"
+      ]
+    },
+    {
+      "name": "error_detail_leak",
+      "survivor": true,
+      "body": {
+        "error": "Live search upstream failed",
+        "detail": "SECRET_UPSTREAM_DETAIL_42"
+      }
+    },
+    {
+      "name": "overlong_q_silently_truncated",
+      "survivor": true,
+      "status": 200,
+      "returnedQueryLength": 100
+    },
+    {
+      "name": "unknown_param_cachebust_accepted",
+      "survivor": true,
+      "status": 200
+    },
+    {
+      "name": "duplicate_param_accepted",
+      "survivor": true,
+      "status": 200
+    },
+    {
+      "name": "crlf_query_accepted_no_reject",
+      "survivor": true,
+      "status": 200
+    },
+    {
+      "name": "method_post_has_wildcard_cors",
+      "survivor": true,
+      "status": 405,
+      "acao": "*"
+    }
+  ],
+  "survivors": 9,
+  "total": 9
+}

@@ -101,7 +101,9 @@ export const SERVICES: Service[] = [
 ]
 
 export function serviceForProvider(provider: Provider): Service | undefined {
-  const name = provider.providerName.toLowerCase().trim()
+  if (!provider || typeof provider !== 'object') return undefined
+  const name = String(provider.providerName ?? '').toLowerCase().trim()
+  if (!name) return undefined
   return SERVICES.find((s) =>
     s.namePatterns.some((raw) => {
       const pattern = raw.toLowerCase()
@@ -112,6 +114,7 @@ export function serviceForProvider(provider: Provider): Service | undefined {
 }
 
 export function isOnMyServices(providers: Provider[], myServiceIds: string[]): boolean {
+  if (!Array.isArray(providers) || !Array.isArray(myServiceIds)) return false
   return providers.some((p) => {
     const svc = serviceForProvider(p)
     return svc !== undefined && myServiceIds.includes(svc.id)

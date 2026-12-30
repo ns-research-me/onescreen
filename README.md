@@ -70,15 +70,62 @@ headers so cross-origin calls work.
 
 ```bash
 node scripts/fetch-catalog.mjs        # re-fetch snapshot (popular + famous titles, 12 countries)
+npm run verify:catalog                # offline SHA-256 + schema check of the committed snapshot
 npm run build                         # rebuild the site
 ```
+
+The snapshot is data only (`public/catalog/catalog.bin` + `manifest.json`,
+pinned by `src/catalogMeta.generated.json`): no executable JS chunks, no
+unsigned data. The script validates inputs, shared-sanitizes every URL/text
+field, and writes atomically so a failed run keeps the previous snapshot.
+
+## Security
+
+- `SECURITY.md` — reporting, security model, deployment notes, residual risks.
+- `docs/DEVELOPER_SECURITY_GUIDE.md` — secure patterns for new providers,
+  data sources, state, URLs, CSP and catalog changes.
+- `docs/FINDINGS.md`, `docs/ATTACK_REPORT.md`, `docs/REAUDIT_REPORT.md`,
+  `docs/FORTRESS_SCORECARD.md` — audit, attack and re-audit evidence.
+
+```bash
+npm run test:security     # permanent security/regression/differential/state matrix suite + 3-pass attack suite
+npm run security:attack   # 3-pass attack harness (Waves 1–5), writes security/reports/attack-results.json
+npm run mutation          # 40-fault mutation gate (critical modules >=95%)
+npm run meta-audit        # 10 seeded faults through the automated regime (>=9/10 caught)
+npm run soak              # accelerated soak + proxy load simulation
+npm run audit             # one-command local evidence regeneration
+npm run verify:deploy     # live Vercel + GitHub Pages deploy verification (run after every deploy)
+npm audit --audit-level=high
+```
+
+**Live deployment status:** the hosted Vercel and GitHub Pages URLs still serve
+the pre-hardening builds until redeployed; `npm run verify:deploy` currently
+reports the expected pre-fix failures (see `docs/DEPLOY_VERIFICATION.md` and
+`docs/LIVE_VALIDATION.md`). Re-run it after every deploy; it exits 0 only when
+every header/CORS/catalog check passes.
+
+More docs: `docs/DEVELOPER_SECURITY_GUIDE.md` (Definition of Done for new
+providers/filters/pages), `docs/RUNBOOKS.md`, `docs/RISK_REGISTER.md`,
+`docs/ASVS_MAPPING.md`, `docs/GAME_DAY_CALENDAR.md`, `docs/METRICS.md`,
+`docs/HANDOFF_PACKAGE.md`, `docs/STATE_EVENT_MATRICES.md`,
+`docs/FINDINGS.md`, `docs/ATTACK_REPORT.md`, `docs/REAUDIT_REPORT.md`.
+
+CI (`.github/workflows/security.yml`) runs the security suite, catalog verify,
+build, `npm audit`, Semgrep (community rulesets + 7 custom rules) and gitleaks
+over full history, with every action pinned by commit SHA.
+
+Vercel deployment (`api/search.js`) uses an origin allowlist (same-origin,
+`https://ns-research-me.github.io`, plus optional `ALLOWED_ORIGINS` env) and a
+per-instance rate limit. Vercel security headers are set in `vercel.json`; the
+GitHub Pages copy carries a strict meta CSP in `index.html` (GitHub Pages cannot
+send custom HTTP headers — see residual risks in `SECURITY.md`).
 
 ## Getting started (development)
 
 You need [Node.js](https://nodejs.org) 18+.
 
 ```bash
-git clone https://github.com/Nibalslim/onescreen.git
+git clone https://github.com/ns-research-me/onescreen.git
 cd onescreen
 npm install
 npm run dev

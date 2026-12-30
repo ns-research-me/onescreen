@@ -164,12 +164,12 @@ export function flagEmoji(code: string): string {
   return String.fromCodePoint(...[...code].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65))
 }
 
-const TZ_COUNTRY: Record<string, string> = {
+export const TZ_COUNTRY: Record<string, string> = {
   'Asia/Beirut': 'LB', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA',
   'Africa/Cairo': 'EG', 'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW',
   'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Amman': 'JO',
   'Asia/Jerusalem': 'IL', 'Asia/Baghdad': 'IQ', 'Asia/Tokyo': 'JP',
-  'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN', 'Asia/Hong_Kong': 'HK',
+  'Asia/Seoul': 'KR', 'Asia/Shanghai': 'HK', 'Asia/Hong_Kong': 'HK',
   'Asia/Taipei': 'TW', 'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY',
   'Asia/Jakarta': 'ID', 'Asia/Manila': 'PH', 'Asia/Bangkok': 'TH',
   'Asia/Karachi': 'PK', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN',

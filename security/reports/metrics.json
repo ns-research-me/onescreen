@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-12-25T19:07:07.083Z",
+  "source": {
+    "files": 23,
+    "lines": 6007,
+    "kloc": 6.01
+  },
+  "tests": {
+    "files": 10,
+    "cases": 136,
+    "passed": 136,
+    "failed": 0,
+    "source": "vitest json report (security/reports/test-results.json)"
+  },
+  "bugs": {
+    "round1FindingsFixed": 12,
+    "round2CorrectnessBugsFixed": 6,
+    "totalFixedBugsPerKloc": 3
+  },
+  "attack": {
+    "passes": 3,
+    "consecutiveZeroSurvivorPasses": 3,
+    "explicitCasesPerPass": 287,
+    "fuzzPayloadsPerPass": 3300,
+    "totalPayloadsExecuted": 10761,
+    "survivors": 0,
+    "explicitFamilies": 108,
+    "fuzzFamilies": 4,
+    "grammarSchemaFamilies": 79,
+    "payloadFamiliesTotal": 191,
+    "payloadFamilyTarget": 500,
+    "payloadFamilyTargetGap": 309,
+    "throughputPerHour": {
+      "payloads": 15103158,
+      "explicitCases": 1208421
+    }
+  },
+  "mutation": {
+    "overallPct": 100,
+    "modules": {
+      "api/search.js": {
+        "injected": 9,
+        "caught": 9,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "shared/security.js": {
+        "injected": 6,
+        "caught": 6,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "src/security.ts": {
+        "injected": 5,
+        "caught": 5,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "src/catalog.ts": {
+        "injected": 6,
+        "caught": 6,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "src/live.ts": {
+        "injected": 3,
+        "caught": 3,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "src/App.tsx": {
+        "injected": 6,
+        "caught": 6,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      },
+      "config": {
+        "injected": 5,
+        "caught": 5,
+        "missed": [],
+        "score": 1,
+        "pct": 100
+      }
+    },
+    "faults": 40
+  },
+  "metaAudit": {
+    "caughtPct": 100,
+    "seededFaults": 10
+  },
+  "benchmarks": {
+    "bundleJsRawBytes": {
+      "baseline": 262182,
+      "hardened": 279827,
+      "deltaPct": 6.73
+    },
+    "bundleJsGzipBytes": {
+      "baseline": 81414,
+      "hardened": 87286,
+      "deltaPct": 7.21,
+      "note": "gzip -9 measured; Vite reports 81.59 -> 87.44 kB"
+    },
+    "bundleCssRawBytes": {
+      "baseline": 22414,
+      "hardened": 22414,
+      "deltaPct": 0
+    },
+    "htmlRawBytes": {
+      "baseline": 1413,
+      "hardened": 1531,
+      "deltaPct": 8.35
+    },
+    "clientCatalogSearchMeanMsSameProcessAB": {
+      "the": {
+        "baseline": 1.594,
+        "hardened": 1.622,
+        "deltaPct": 1.7
+      },
+      "interstellar": {
+        "baseline": 1.6,
+        "hardened": 1.634,
+        "deltaPct": 2.1
+      },
+      "harry potter": {
+        "baseline": 1.483,
+        "hardened": 1.494,
+        "deltaPct": 0.7
+      },
+      "zzzzzz": {
+        "baseline": 1.646,
+        "hardened": 1.651,
+        "deltaPct": 0.3
+      },
+      "len100": {
+        "baseline": 1.376,
+        "hardened": 1.383,
+        "deltaPct": 0.5
+      }
+    },
+    "proxyRealUpstreamSearchMs": {
+      "baselineRuns": [
+        86.3,
+        92.5,
+        91.4
+      ],
+      "hardenedRuns": [
+        90.2,
+        87.6,
+        89.6
+      ],
+      "baselineMedian": 91.4,
+      "hardenedMedian": 89.6,
+      "medianDeltaPct": -2
+    },
+    "proxyRealUpstreamPopularMs": {
+      "baselineRuns": [
+        249.9,
+        104.4,
+        97.4
+      ],
+      "hardenedRuns": [
+        320.6,
+        104,
+        101.8
+      ],
+      "baselineMedian": 104.4,
+      "hardenedMedian": 104,
+      "medianDeltaPct": -0.4,
+      "note": "first run is cold network outlier on both sides; medians compared"
+    },
+    "proxyHandlerMockOnlyMeanMs": {
+      "popular": {
+        "baseline": 0.07622,
+        "hardened": 0.13889
+      },
+      "search": {
+        "baseline": 0.03557,
+        "hardened": 0.0632
+      },
+      "suggest": {
+        "baseline": 0.02954,
+        "hardened": 0.04396
+      },
+      "note": "absolute overhead +0.02-0.06 ms/request; relative >10% on sub-0.1 ms microbenchmark; negligible end-to-end"
+    },
+    "catalogTransferBytes": {
+      "baseline": 720702,
+      "hardened": 539824,
+      "deltaPct": -25.1
+    }
+  },
+  "soak": {
+    "cycles": 4000,
+    "invariantsFailed": 0,
+    "heapDeltaMB": 23.61,
+    "loadRps": 16599,
+    "sameIpBurst": {
+      "200": 60,
+      "429": 40
+    },
+    "wallClockNote": "Not a 4h/8h/24h wall-clock browser soak; nightly workflow schedules longer runs. See docs/SOAK_AND_LOAD.md."
+  },
+  "deployVerification": {
+    "passed": 6,
+    "total": 27,
+    "failed": 21
+  },
+  "selfMonitoring": {
+    "features": 2,
+    "list": [
+      "storage corruption/unavailable health notice + safe reset",
+      "catalog/live fallback notice + search-failure error surfacing"
+    ]
+  },
+  "dependencyPolicy": {
+    "runtime": 2,
+    "dev": 11,
+    "lockfile": "package-lock.json (integrity-checked)",
+    "audit": "npm audit --audit-level=high + OSV in CI/audit docs",
+    "majorDeps": [
+      "react@^19.1.0",
+      "react-dom@^19.1.0",
+      "typescript@~5.8.0",
+      "vite@^6.3.0",
+      "vitest@^5.1.2"
+    ]
+  },
+  "aqs": {
+    "score": 98,
+    "rubric": {
+      "classCoverage": 10,
+      "waveDepth": 10,
+      "zeroSurvivors": 10,
+      "fuzzStatefulConcurrencyGrammar": 10,
+      "personasAndChaos": 10,
+      "differentialFourWay": 10,
+      "stateMatrices": 10,
+      "mutationScore": 10,
+      "metaAudit": 10,
+      "familyGrowth": 8
+    },
+    "max": 100
+  },
+  "ci": {
+    "githubRunObserved": false,
+    "note": "Workflow locally validated/audited; not yet executed on GitHub (read-only token, no push)."
+  }
+}

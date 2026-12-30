@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-25T18:56:30.936Z",
+  "note": "Snapshot is static (generated 2026-12-14) vs live JustWatch on probe date; differences are expected snapshot staleness, not implementation divergence. Fixture-based four-way differential is the deterministic CI gate.",
+  "cases": [
+    {
+      "country": "LB",
+      "q": "Interstellar",
+      "snapshotTop": {
+        "id": "tm157099",
+        "name": "Interstellar",
+        "stream": [
+          "Netflix",
+          "OSN+",
+          "Shahid VIP"
+        ]
+      },
+      "liveTop": {
+        "id": "tm157099",
+        "name": "Interstellar",
+        "stream": [
+          "Netflix",
+          "OSN+"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": false,
+      "explanation": "availability differs between 2026-12-14 snapshot and live upstream (expected snapshot staleness)"
+    },
+    {
+      "country": "LB",
+      "q": "Inception",
+      "snapshotTop": {
+        "id": "tm92641",
+        "name": "Inception",
+        "stream": [
+          "Shahid VIP"
+        ]
+      },
+      "liveTop": {
+        "id": "tm92641",
+        "name": "Inception",
+        "stream": []
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": false,
+      "explanation": "availability differs between 2026-12-14 snapshot and live upstream (expected snapshot staleness)"
+    },
+    {
+      "country": "LB",
+      "q": "The Matrix",
+      "snapshotTop": {
+        "id": "tm10",
+        "name": "The Matrix",
+        "stream": [
+          "OSN+",
+          "Shahid VIP"
+        ]
+      },
+      "liveTop": {
+        "id": "tm10",
+        "name": "The Matrix",
+        "stream": [
+          "OSN+"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": false,
+      "explanation": "availability differs between 2026-12-14 snapshot and live upstream (expected snapshot staleness)"
+    },
+    {
+      "country": "LB",
+      "q": "Parasite",
+      "snapshotTop": {
+        "id": "tm414170",
+        "name": "Parasite",
+        "stream": [
+          "Shahid VIP"
+        ]
+      },
+      "liveTop": {
+        "id": "tm414170",
+        "name": "Parasite",
+        "stream": []
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": false,
+      "explanation": "availability differs between 2026-12-14 snapshot and live upstream (expected snapshot staleness)"
+    },
+    {
+      "country": "US",
+      "q": "Interstellar",
+      "snapshotTop": {
+        "id": "tm157099",
+        "name": "Interstellar",
+        "stream": [
+          "Apple TV",
+          "Paramount Plus Premium",
+          "Paramount Plus Essential",
+          "MGM Plus"
+        ]
+      },
+      "liveTop": {
+        "id": "tm157099",
+        "name": "Interstellar",
+        "stream": [
+          "Apple TV",
+          "Paramount Plus Premium",
+          "Paramount Plus Essential",
+          "MGM Plus"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": true,
+      "explanation": "same providers"
+    },
+    {
+      "country": "US",
+      "q": "Inception",
+      "snapshotTop": {
+        "id": "tm92641",
+        "name": "Inception",
+        "stream": [
+          "VIX"
+        ]
+      },
+      "liveTop": {
+        "id": "tm92641",
+        "name": "Inception",
+        "stream": [
+          "VIX"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": true,
+      "explanation": "same providers"
+    },
+    {
+      "country": "US",
+      "q": "The Matrix",
+      "snapshotTop": {
+        "id": "tm10",
+        "name": "The Matrix",
+        "stream": [
+          "YouTube TV",
+          "Pluto TV"
+        ]
+      },
+      "liveTop": {
+        "id": "tm10",
+        "name": "The Matrix",
+        "stream": [
+          "YouTube TV",
+          "Pluto TV"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": true,
+      "explanation": "same providers"
+    },
+    {
+      "country": "US",
+      "q": "Parasite",
+      "snapshotTop": {
+        "id": "tm414170",
+        "name": "Parasite",
+        "stream": [
+          "Kanopy"
+        ]
+      },
+      "liveTop": {
+        "id": "tm414170",
+        "name": "Parasite",
+        "stream": [
+          "Kanopy"
+        ]
+      },
+      "liveStatus": 200,
+      "streamProvidersSame": true,
+      "explanation": "same providers"
+    }
+  ]
+}

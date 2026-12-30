@@ -1,0 +1,239 @@
+[
+  {
+    "name": "vercel_root",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public, must-revalidate, max-age=0"
+    ],
+    "allowOriginMethods": null,
+    "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>O"
+  },
+  {
+    "name": "pages_root",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "max-age=600"
+    ],
+    "allowOriginMethods": null,
+    "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>O"
+  },
+  {
+    "name": "vercel_api_evil_origin",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"source\":\"justwatch-live\",\"country\":\"LB\",\"query\":\"Interstellar\",\"popular\":false,\"suggest\":false,\"results\":[{\"id\":\"tm157099\",\"name\":\"Interstellar\",\"year\":\"2014\""
+  },
+  {
+    "name": "vercel_api_options_evil",
+    "status": 204,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public, must-revalidate, max-age=0"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": null
+  },
+  {
+    "name": "vercel_api_post",
+    "status": 405,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public, must-revalidate, max-age=0"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"error\":\"Method not allowed\"}"
+  },
+  {
+    "name": "vercel_api_unknown_param",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"source\":\"justwatch-live\",\"country\":\"LB\",\"query\":\"test\",\"popular\":false,\"suggest\":false,\"results\":[{\"id\":\"tm132571\",\"name\":\"Exam\",\"year\":\"2009\",\"type\":\"movie\","
+  },
+  {
+    "name": "vercel_api_duplicate_param",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"source\":\"justwatch-live\",\"country\":\"LB\",\"query\":\"a\",\"popular\":false,\"suggest\":false,\"results\":[{\"id\":\"ts226423\",\"name\":\"Sex\",\"year\":\"2020\",\"type\":\"tv\",\"poster"
+  },
+  {
+    "name": "vercel_api_overlong_q",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"source\":\"justwatch-live\",\"country\":\"LB\",\"query\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"popula"
+  },
+  {
+    "name": "vercel_api_crlf_q",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"source\":\"justwatch-live\",\"country\":\"LB\",\"query\":\"a\\r\\nb\",\"popular\":false,\"suggest\":false,\"results\":[{\"id\":\"ts79157\",\"name\":\"B: The Beginning\",\"year\":\"2018\",\"t"
+  },
+  {
+    "name": "vercel_api_bad_country",
+    "status": 400,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "public, must-revalidate, max-age=0"
+    ],
+    "allowOriginMethods": [
+      "GET, OPTIONS"
+    ],
+    "body": "{\"error\":\"Unsupported country: XX\"}"
+  },
+  {
+    "name": "pages_catalog_manifest_js",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "max-age=600"
+    ],
+    "allowOriginMethods": null,
+    "body": "window.__CATALOG_MANIFEST={\"parts\":8,\"titles\":1651,\"generatedAt\":\"2026-12-14T22:14:18.368Z\"};\n"
+  },
+  {
+    "name": "pages_catalog_part0",
+    "status": 200,
+    "acao": [
+      "*"
+    ],
+    "csp": null,
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": [
+      "max-age=600"
+    ],
+    "allowOriginMethods": null,
+    "body": "window.__CATALOG_PARTS=window.__CATALOG_PARTS||[];window.__CATALOG_PARTS[0]=\"H4sIAAAAAAACA+y9/XLbuJonfCtY7ybnjzVsgAS/eivV5c8k3bETx07S6T5TKZAARUQkoZCgFGVqp+Yi9p+"
+  },
+  {
+    "name": "pages_api_search",
+    "status": 404,
+    "acao": [
+      "*"
+    ],
+    "csp": [
+      "default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'"
+    ],
+    "xfo": null,
+    "nosniff": null,
+    "referrer": null,
+    "permissions": null,
+    "cache": null,
+    "allowOriginMethods": null,
+    "body": "<!DOCTYPE html>\n<html>\n  <head>\n    <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\">\n    <meta http-equiv=\"Content-Security-Policy\" content=\""
+  }
+]
