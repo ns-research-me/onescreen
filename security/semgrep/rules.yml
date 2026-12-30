@@ -1,0 +1,56 @@
+rules:
+  - id: onescreen-no-dangerously-set-inner-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Avoid dangerouslySetInnerHTML; render untrusted strings as React text nodes.
+    patterns:
+      - pattern-either:
+          - pattern: dangerouslySetInnerHTML={...}
+          - pattern: $X.dangerouslySetInnerHTML = ...
+  - id: onescreen-no-dynamic-script-loader
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Catalog data is fetched + hash-pinned; do not inject executable script tags for remote data.
+    patterns:
+      - pattern-either:
+          - pattern: $DOC.createElement("script")
+          - pattern: $DOC.createElement('script')
+          - pattern: $EL.src = $SRC
+    paths:
+      include:
+        - src/**
+        - api/**
+  - id: onescreen-no-eval-or-function-constructor
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Do not evaluate untrusted data with eval/new Function.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: onescreen-no-direct-innerhtml-assignment
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Do not assign untrusted data to innerHTML/outerHTML/insertAdjacentHTML.
+    pattern-either:
+      - pattern: $X.innerHTML = ...
+      - pattern: $X.outerHTML = ...
+      - pattern: $X.insertAdjacentHTML(...)
+  - id: onescreen-no-raw-localstorage-json-parse
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Parse localStorage through src/security.ts loaders and validate the shape; never cast JSON.parse directly.
+    patterns:
+      - pattern: |
+          JSON.parse(localStorage.getItem(...))
+      - pattern: |
+          JSON.parse($STORAGE.getItem(...)) as $T
+  - id: onescreen-unvalidated-provider-href
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Sanitize provider URLs with sanitizeProviderUrl at render time; never pass upstream URLs straight to href.
+    pattern-regex: 'href=\{\s*[A-Za-z_$][A-Za-z0-9_$]*\.(url|homeUrl)\b'
+  - id: onescreen-unvalidated-poster-src
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Sanitize posters with sanitizePosterUrl before using them as img src.
+    pattern-regex: 'src=\{\s*[A-Za-z_$][A-Za-z0-9_$]*\.posterUrl!?\s*\}'

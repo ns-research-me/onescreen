@@ -1,0 +1,636 @@
+{
+  "suite": "round3",
+  "generatedAt": "2026-12-25T19:05:59.546Z",
+  "durationMs": 94442,
+  "overall": {
+    "injected": 40,
+    "caught": 40,
+    "missed": 0,
+    "pct": 100
+  },
+  "modules": {
+    "api/search.js": {
+      "injected": 9,
+      "caught": 9,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "shared/security.js": {
+      "injected": 6,
+      "caught": 6,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/security.ts": {
+      "injected": 5,
+      "caught": 5,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/catalog.ts": {
+      "injected": 6,
+      "caught": 6,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/live.ts": {
+      "injected": 3,
+      "caught": 3,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/App.tsx": {
+      "injected": 6,
+      "caught": 6,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "config": {
+      "injected": 5,
+      "caught": 5,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    }
+  },
+  "results": [
+    {
+      "id": "API-01",
+      "module": "api/search.js",
+      "desc": "CORS echoes wildcard instead of validated origin",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "      Tests  4 failed | 20 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > allows same-origin requests and echoes the exact Origin",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > allows the GitHub Pages origin by default",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > honours ALLOWED_ORIGINS only for exact HTTPS origins",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > answers allowed preflight with scoped CORS headers"
+      ]
+    },
+    {
+      "id": "API-02",
+      "module": "api/search.js",
+      "desc": "Disallowed origins no longer rejected",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "      Tests  4 failed | 20 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > rejects disallowed origins with 403 and no CORS approval",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > honours ALLOWED_ORIGINS only for exact HTTPS origins",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > rejects null, malformed and non-HTTPS origins",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > does not approve disallowed preflight requests"
+      ]
+    },
+    {
+      "id": "API-03",
+      "module": "api/search.js",
+      "desc": "Rate limiter decision bypassed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 23 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — rate limiter > limits each client ip and isolates other clients"
+      ]
+    },
+    {
+      "id": "API-04",
+      "module": "api/search.js",
+      "desc": "Overlong q silently truncated instead of rejected",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 23 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — methods, parameters and headers > strictly validates query parameters"
+      ]
+    },
+    {
+      "id": "API-05",
+      "module": "api/search.js",
+      "desc": "Unknown query parameters accepted",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 23 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — methods, parameters and headers > strictly validates query parameters"
+      ]
+    },
+    {
+      "id": "API-06",
+      "module": "api/search.js",
+      "desc": "Upstream error detail leaked in 502 body",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  2 failed | 22 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-01/F-05 upstream normalization and fail-closed errors > returns generic 502 for upstream failures without leaking details",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-01/F-05 upstream normalization and fail-closed errors > rejects oversized upstream bodies without buffering past the cap"
+      ]
+    },
+    {
+      "id": "API-07",
+      "module": "api/search.js",
+      "desc": "Offer URLs passed through without scheme/host sanitizer",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 23 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-01/F-05 upstream normalization and fail-closed errors > sanitizes every offer URL (javascript/data/host/credentials/port/http/tracking)"
+      ]
+    },
+    {
+      "id": "API-08",
+      "module": "api/search.js",
+      "desc": "Poster URLs passed through without canonicalization",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  2 failed | 22 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-01/F-05 upstream normalization and fail-closed errors > pins posters to images.justwatch.com and drops hostile poster URLs",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-01/F-05 upstream normalization and fail-closed errors > normalizes hostile/malformed fields into bounded strings and numbers"
+      ]
+    },
+    {
+      "id": "API-09",
+      "module": "api/search.js",
+      "desc": "Security header X-Content-Type-Options removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 23 passed (24)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — methods, parameters and headers > sets defensive headers and cache policy on success"
+      ]
+    },
+    {
+      "id": "SH-01",
+      "module": "shared/security.js",
+      "desc": "Legacy http provider URLs no longer upgraded",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 47 passed (48)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > allows/normalizes http://www.netflix.com/title/2"
+      ]
+    },
+    {
+      "id": "SH-02",
+      "module": "shared/security.js",
+      "desc": "Provider host allowlist check bypassed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://evil.example/track\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://www.netflix.com.evil.example/title/1\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://evil.netflix.com./title/1\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://intranet.justwatch.com/dashboards/x\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"http://evil.example/\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > never matches suffix-confusion hosts or credentials"
+      ]
+    },
+    {
+      "id": "SH-03",
+      "module": "shared/security.js",
+      "desc": "Credentials in provider URLs accepted",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 47 passed (48)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://user:pass@www.netflix.com/title/1\""
+      ]
+    },
+    {
+      "id": "SH-04",
+      "module": "shared/security.js",
+      "desc": "Suffix allowlist uses substring matching",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  3 failed | 45 passed (48)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://www.netflix.com.evil.example/title/1\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > fails closed for \"https://evil.netflix.com./title/1\"",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > never matches suffix-confusion hosts or credentials"
+      ]
+    },
+    {
+      "id": "SH-05",
+      "module": "shared/security.js",
+      "desc": "Poster canonical URL points at wrong host",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 47 passed (48)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — URL policy (F-01) > poster URLs are canonicalized to images.justwatch.com id URLs"
+      ]
+    },
+    {
+      "id": "SH-06",
+      "module": "shared/security.js",
+      "desc": "Client query clamp no longer slices to max length",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 47 passed (48)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/security-core.test.ts > shared/security.js — text, ids, numbers, query, API base > query validators reject controls/overlong server-side and clamp client-side"
+      ]
+    },
+    {
+      "id": "SEC-01",
+      "module": "src/security.ts",
+      "desc": "Unknown service ids preserved from localStorage",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadServices accepts only known service ids and preserves an explicit empty selection"
+      ]
+    },
+    {
+      "id": "SEC-02",
+      "module": "src/security.ts",
+      "desc": "Watchlist 200-item cap removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadWatchlist survives corrupt JSON, caps at 200, drops invalid items and dedupes"
+      ]
+    },
+    {
+      "id": "SEC-03",
+      "module": "src/security.ts",
+      "desc": "loadWatchlist uses raw JSON.parse (pre-fix behavior)",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadWatchlist survives corrupt JSON, caps at 200, drops invalid items and dedupes"
+      ]
+    },
+    {
+      "id": "SEC-04",
+      "module": "src/security.ts",
+      "desc": "__proto__ allowed as an offers country key",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadWatchlist does not pollute Object.prototype via __proto__ keys"
+      ]
+    },
+    {
+      "id": "SEC-05",
+      "module": "src/security.ts",
+      "desc": "Offer URL sanitization skipped in sanitizeOffer",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  2 failed | 12 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > sanitizeTitle rebuilds only known fields, sanitizes URLs, caps offers, rejects bad entries",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadWatchlist survives corrupt JSON, caps at 200, drops invalid items and dedupes"
+      ]
+    },
+    {
+      "id": "CAT-01",
+      "module": "src/catalog.ts",
+      "desc": "SHA-256 digest comparison skipped",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog loader — F-03 tamper, corruption and schema fail-closed > rejects corrupted / truncated / unavailable blobs"
+      ]
+    },
+    {
+      "id": "CAT-02",
+      "module": "src/catalog.ts",
+      "desc": "Manifest equality against compiled pin skipped",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog loader — F-03 tamper, corruption and schema fail-closed > rejects manifest tampering and missing documentation before fetching the blob"
+      ]
+    },
+    {
+      "id": "CAT-03",
+      "module": "src/catalog.ts",
+      "desc": "Catalog schema validation skipped on decode",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog loader — F-03 tamper, corruption and schema fail-closed > decodeCatalogGzip fails gracefully on corrupt gzip, bad UTF-8/JSON, schema, and bombs"
+      ]
+    },
+    {
+      "id": "CAT-04",
+      "module": "src/catalog.ts",
+      "desc": "Availability uses `in` instead of own-property lookup",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog snapshot — F-03/F-12 integrity and data hygiene > client search is bounded and availability never reads inherited keys"
+      ]
+    },
+    {
+      "id": "CAT-05",
+      "module": "src/catalog.ts",
+      "desc": "Catalog search limit ignores requested limit",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog snapshot — F-03/F-12 integrity and data hygiene > client search is bounded and availability never reads inherited keys"
+      ]
+    },
+    {
+      "id": "CAT-06",
+      "module": "src/catalog.ts",
+      "desc": "Decompression output cap effectively removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog loader — F-03 tamper, corruption and schema fail-closed > decodeCatalogGzip fails gracefully on corrupt gzip, bad UTF-8/JSON, schema, and bombs"
+      ]
+    },
+    {
+      "id": "LIVE-01",
+      "module": "src/live.ts",
+      "desc": "Live response envelope source check removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > live response validation — F-08 untrusted API payloads > parseLivePayload enforces the envelope and sanitizes every field"
+      ]
+    },
+    {
+      "id": "LIVE-02",
+      "module": "src/live.ts",
+      "desc": "Live offer URL sanitization skipped",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  2 failed | 12 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > live response validation — F-08 untrusted API payloads > parseLivePayload enforces the envelope and sanitizes every field",
+        " FAIL  security/tests/client-security.test.tsx > live response validation — F-08 untrusted API payloads > liveSearch/livePopular/liveSuggest send encoded params and enforce response size"
+      ]
+    },
+    {
+      "id": "LIVE-03",
+      "module": "src/live.ts",
+      "desc": "Live results 60-item cap removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > live response validation — F-08 untrusted API payloads > parseLivePayload enforces the envelope and sanitizes every field"
+      ]
+    },
+    {
+      "id": "APP-01",
+      "module": "src/App.tsx",
+      "desc": "Search input maxLength loosened to 1000",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > React app rendering — XSS, URL safety and input bounds (F-01/F-02/F-07) > bounds search, service-filter and country-filter inputs at the UI level"
+      ]
+    },
+    {
+      "id": "APP-02",
+      "module": "src/App.tsx",
+      "desc": "Search onChange no longer clamps programmatic input",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 13 passed (14)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/client-security.test.tsx > React app rendering — XSS, URL safety and input bounds (F-01/F-02/F-07) > bounds search, service-filter and country-filter inputs at the UI level"
+      ]
+    },
+    {
+      "id": "APP-03",
+      "module": "src/App.tsx",
+      "desc": "Autocomplete request invalidation moved after early return (stale race)",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 7 passed (8)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/robustness.test.tsx > Round 2 bug-fix regressions > an in-flight autocomplete response cannot reopen the listbox after the query is cleared"
+      ]
+    },
+    {
+      "id": "APP-04",
+      "module": "src/App.tsx",
+      "desc": "Search loading state collapses back to trending loading (skeleton missing during search)",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 7 passed (8)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/robustness.test.tsx > Round 2 bug-fix regressions > clearing a pending search clears the skeleton and ignores the stale response"
+      ]
+    },
+    {
+      "id": "APP-05",
+      "module": "src/App.tsx",
+      "desc": "Cleared query no longer resets search data source",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 7 passed (8)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/robustness.test.tsx > Round 2 bug-fix regressions > search fallback while trending is live does not keep a catalog notice after clearing the query"
+      ]
+    },
+    {
+      "id": "APP-06",
+      "module": "src/App.tsx",
+      "desc": "Detail dialog no longer focuses Close button",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 7 passed (8)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/robustness.test.tsx > Round 2 bug-fix regressions > Detail dialog focuses Close on open, closes on Escape and restores focus to its opener"
+      ]
+    },
+    {
+      "id": "CFG-01",
+      "module": "config",
+      "desc": "Vercel CSP header key removed",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > vercel.json sets CSP, frame, nosniff, referrer, permissions, COOP and HSTS headers"
+      ]
+    },
+    {
+      "id": "CFG-02",
+      "module": "config",
+      "desc": "Pages meta CSP disabled",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > index.html has a matching CSP meta tag for GitHub Pages and no third-party fonts"
+      ]
+    },
+    {
+      "id": "CFG-03",
+      "module": "config",
+      "desc": "Google Fonts third-party stylesheet reintroduced",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > index.html has a matching CSP meta tag for GitHub Pages and no third-party fonts"
+      ]
+    },
+    {
+      "id": "CFG-04",
+      "module": "config",
+      "desc": "Hidden postinstall lifecycle hook added to package.json",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > package.json has no hidden lifecycle/build-exec scripts and pins a lockfile"
+      ]
+    },
+    {
+      "id": "CFG-05",
+      "module": "config",
+      "desc": "CI checkout action unpinned from commit SHA to mutable tag",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        " Test Files  1 failed (1)",
+        "      Tests  1 failed | 20 passed (21)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > CI workflow pins every action by full SHA and runs build, tests, npm audit, Semgrep and gitleaks"
+      ]
+    }
+  ]
+}

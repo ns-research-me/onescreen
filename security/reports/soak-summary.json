@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-25T19:06:31.160Z",
+  "mode": "accelerated-in-process-soak-and-load-simulation",
+  "wallClockLimitation": "Not a 4h/8h/24h wall-clock browser soak; nightly workflow schedules longer runs. See docs/SOAK_AND_LOAD.md.",
+  "soak": {
+    "cycles": 4000,
+    "durationMs": 7766,
+    "cyclesPerSecond": 515,
+    "invariantsFailed": 0,
+    "catalogTitles": 1651,
+    "watchlistMax": 200,
+    "maxStorageBytes": 58462,
+    "heapStartMB": 35.03,
+    "heapEndMB": 58.64,
+    "heapPeakMB": 76.13
+  },
+  "load": {
+    "requests": 2000,
+    "concurrency": 50,
+    "durationMs": 120,
+    "requestsPerSecond": 16599,
+    "statuses": {
+      "200": 2000
+    },
+    "upstreamCalls": 2060,
+    "sameIpBurst100": {
+      "200": 60,
+      "429": 40
+    }
+  }
+}

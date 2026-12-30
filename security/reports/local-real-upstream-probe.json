@@ -1,0 +1,264 @@
+[
+  {
+    "name": "real_search_interstellar",
+    "status": 200,
+    "ms": 248,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "public, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    "resultCount": 29,
+    "sample": [
+      {
+        "name": "Interstellar",
+        "posterUrl": "https://images.justwatch.com/poster/449990/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "Netflix",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://www.netflix.com/title/70305903"
+          },
+          {
+            "provider": "OSN+",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://osnplus.com/en/movie/19038"
+          }
+        ]
+      },
+      {
+        "name": "The Making of Priscilla",
+        "posterUrl": "https://images.justwatch.com/poster/317157186/s592/poster.jpg",
+        "offers": []
+      }
+    ]
+  },
+  {
+    "name": "real_popular_lb",
+    "status": 200,
+    "ms": 158,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "public, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    "resultCount": 48,
+    "sample": [
+      {
+        "name": "FROM",
+        "posterUrl": "https://images.justwatch.com/poster/344518661/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "OSN+",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://osnplus.com/en/episode/20168"
+          },
+          {
+            "provider": "Netflix",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://www.netflix.com/title/81446288"
+          }
+        ]
+      },
+      {
+        "name": "Blade Runner 2099",
+        "posterUrl": "https://images.justwatch.com/poster/347616853/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "Amazon Prime Video",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0e966bc5-aa69-4ee8-a6e1-ee97f3c1dc5c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "real_suggest",
+    "status": 200,
+    "ms": 97,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "public, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    "resultCount": 8,
+    "sample": [
+      {
+        "name": "Interstellar",
+        "posterUrl": "https://images.justwatch.com/poster/449990/s592/poster.jpg",
+        "offers": []
+      },
+      {
+        "name": "Interview with the Vampire",
+        "posterUrl": "https://images.justwatch.com/poster/297068058/s592/poster.jpg",
+        "offers": []
+      }
+    ]
+  },
+  {
+    "name": "real_popular_in",
+    "status": 200,
+    "ms": 155,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "public, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    "resultCount": 48,
+    "sample": [
+      {
+        "name": "Panchayat",
+        "posterUrl": "https://images.justwatch.com/poster/316699631/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "Amazon Prime Video",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ceb88881-6a77-d28d-bd17-31c18d185b72"
+          },
+          {
+            "provider": "Amazon Prime Video with Ads",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ceb88881-6a77-d28d-bd17-31c18d185b72"
+          }
+        ]
+      },
+      {
+        "name": "Bigg Boss",
+        "posterUrl": "https://images.justwatch.com/poster/354778972/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "JioHotstar",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://www.hotstar.com/in/shows/bigg-boss/1971002586"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "evil_origin",
+    "status": 403,
+    "ms": 0,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "no-store"
+    },
+    "error": "Origin not allowed",
+    "sample": []
+  },
+  {
+    "name": "allowed_pages_origin",
+    "status": 200,
+    "ms": 352,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "acao": "https://ns-research-me.github.io",
+      "cache": "public, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    "resultCount": 29,
+    "sample": [
+      {
+        "name": "Interstellar",
+        "posterUrl": "https://images.justwatch.com/poster/449990/s592/poster.jpg",
+        "offers": [
+          {
+            "provider": "Netflix",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://www.netflix.com/title/70305903"
+          },
+          {
+            "provider": "OSN+",
+            "kind": "stream",
+            "monetization": "FLATRATE",
+            "url": "https://osnplus.com/en/movie/19038"
+          }
+        ]
+      },
+      {
+        "name": "The Making of Priscilla",
+        "posterUrl": "https://images.justwatch.com/poster/317157186/s592/poster.jpg",
+        "offers": []
+      }
+    ]
+  },
+  {
+    "name": "overlong_q",
+    "status": 400,
+    "ms": 0,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "no-store"
+    },
+    "error": "q must be 1-100 printable characters",
+    "sample": []
+  },
+  {
+    "name": "unknown_param",
+    "status": 400,
+    "ms": 0,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "no-store"
+    },
+    "error": "Unsupported query parameter",
+    "sample": []
+  },
+  {
+    "name": "duplicate_param",
+    "status": 400,
+    "ms": 0,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "no-store"
+    },
+    "error": "Duplicate query parameter",
+    "sample": []
+  },
+  {
+    "name": "bad_country",
+    "status": 400,
+    "ms": 0,
+    "headers": {
+      "csp": "default-src 'none'; frame-ancestors 'none'",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "vary": "Origin",
+      "cache": "no-store"
+    },
+    "error": "Unsupported country",
+    "sample": []
+  }
+]

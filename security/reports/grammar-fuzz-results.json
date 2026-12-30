@@ -1,0 +1,8 @@
+{
+  "generatedAt": "2026-12-25T19:06:22.680Z",
+  "families": 79,
+  "executed": 79,
+  "survivors": 0,
+  "failures": [],
+  "note": "JustWatch response schema/semantic grammar cases executed against api/search.js; all must return a valid envelope with normalized fields and zero crashes/leaks."
+}

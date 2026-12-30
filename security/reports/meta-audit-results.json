@@ -1,0 +1,217 @@
+{
+  "suite": "meta",
+  "generatedAt": "2026-12-25T19:04:25.018Z",
+  "durationMs": 91459,
+  "overall": {
+    "injected": 10,
+    "caught": 10,
+    "missed": 0,
+    "pct": 100
+  },
+  "modules": {
+    "src/App.tsx": {
+      "injected": 2,
+      "caught": 2,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "api/search.js": {
+      "injected": 3,
+      "caught": 3,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "config": {
+      "injected": 2,
+      "caught": 2,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/security.ts": {
+      "injected": 1,
+      "caught": 1,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "shared/security.js": {
+      "injected": 1,
+      "caught": 1,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    },
+    "src/catalog.ts": {
+      "injected": 1,
+      "caught": 1,
+      "missed": [],
+      "score": 1,
+      "pct": 100
+    }
+  },
+  "results": [
+    {
+      "id": "META-01",
+      "module": "src/App.tsx",
+      "desc": "XSS in title rendering via dangerouslySetInnerHTML",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  3 failed | 6 passed (9)",
+        "      Tests  3 failed | 133 passed (136)",
+        " FAIL  security/tests/client-security.test.tsx > React app rendering — XSS, URL safety and input bounds (F-01/F-02/F-07) > renders hostile live + poisoned localStorage data as inert text with safe links only"
+      ]
+    },
+    {
+      "id": "META-02",
+      "module": "api/search.js",
+      "desc": "GraphQL string interpolation of user search q",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  2 failed | 7 passed (9)",
+        "      Tests  2 failed | 134 passed (136)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/attack-suite.test.ts > attack harness — Waves 1–5 (permanent regression gate) > three consecutive full passes have zero survivors and introduce the expected payload families",
+        " FAIL  security/tests/fuzz-stateful.test.ts > seeded fuzz corpus — Wave 3 properties > 250 seeded API handler fuzz queries are validated, never throw, and never interpolate q"
+      ]
+    },
+    {
+      "id": "META-03",
+      "module": "config",
+      "desc": "Missing CSP header in vercel.json",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  2 failed | 7 passed (9)",
+        "      Tests  2 failed | 134 passed (136)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/attack-suite.test.ts > attack harness — Waves 1–5 (permanent regression gate) > three consecutive full passes have zero survivors and introduce the expected payload families",
+        " FAIL  security/tests/catalog-config-security.test.ts > deployment/config review — F-06 headers, CSP, supply-chain scripts > vercel.json sets CSP, frame, nosniff, referrer, permissions, COOP and HSTS headers"
+      ]
+    },
+    {
+      "id": "META-04",
+      "module": "src/security.ts",
+      "desc": "localStorage prototype pollution via __proto__ offers key",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  2 failed | 7 passed (9)",
+        "      Tests  2 failed | 134 passed (136)",
+        " FAIL  security/tests/client-security.test.tsx > client state validators — F-02 localStorage poisoning & prototype safety > loadWatchlist does not pollute Object.prototype via __proto__ keys"
+      ]
+    },
+    {
+      "id": "META-05",
+      "module": "shared/security.js",
+      "desc": "Open redirect: provider URL sanitizer passes raw input through",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] typecheck (tsc -b) ... PASS",
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  5 failed | 4 passed (9)",
+        "      Tests  37 failed | 99 passed (136)"
+      ]
+    },
+    {
+      "id": "META-06",
+      "module": "src/App.tsx",
+      "desc": "Stale-closure/autocomplete race: invalidation moved after early return",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] typecheck (tsc -b) ... PASS",
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  1 failed | 8 passed (9)",
+        "      Tests  1 failed | 135 passed (136)"
+      ]
+    },
+    {
+      "id": "META-07",
+      "module": "src/catalog.ts",
+      "desc": "Corrupt snapshot handling: SHA-256 digest check skipped",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  2 failed | 7 passed (9)",
+        "      Tests  2 failed | 134 passed (136)",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  security/tests/attack-suite.test.ts > attack harness — Waves 1–5 (permanent regression gate) > three consecutive full passes have zero survivors and introduce the expected payload families",
+        " FAIL  security/tests/catalog-config-security.test.ts > catalog loader — F-03 tamper, corruption and schema fail-closed > rejects corrupted / truncated / unavailable blobs"
+      ]
+    },
+    {
+      "id": "META-08",
+      "module": "api/search.js",
+      "desc": "CORS misconfiguration: wildcard ACAO",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  2 failed | 7 passed (9)",
+        "      Tests  5 failed | 131 passed (136)",
+        " FAIL  security/tests/api-security.test.ts > api/search.js — F-04 CORS / origin policy > answers allowed preflight with scoped CORS headers",
+        " FAIL  security/tests/attack-suite.test.ts > attack harness — Waves 1–5 (permanent regression gate) > three consecutive full passes have zero survivors and introduce the expected payload families"
+      ]
+    },
+    {
+      "id": "META-09",
+      "module": "api/search.js",
+      "desc": "Rate-limit bypass",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... PASS",
+        "[audit-regime] security suite + attack passes ... FAIL (exit 1)",
+        " Test Files  3 failed | 6 passed (9)",
+        "      Tests  3 failed | 133 passed (136)",
+        " FAIL  security/tests/fuzz-stateful.test.ts > concurrency fuzzing — parallel proxy calls, single-flight catalog, races > 65 simultaneous calls from one IP yield exactly 60 successes and 5 rate-limit rejections"
+      ]
+    },
+    {
+      "id": "META-10",
+      "module": "config",
+      "desc": "Bundle bloat: Vite minification disabled",
+      "detected": true,
+      "exitCode": 1,
+      "error": null,
+      "summary": [
+        "[audit-regime] typecheck (tsc -b) ... PASS",
+        "[audit-regime] production build ... PASS",
+        "[audit-regime] bundle budget ... FAIL (exit 1)",
+        "FAIL bundle-budget jsRaw: 738306 / 295000 bytes",
+        "FAIL bundle-budget jsGzip: 134793 / 92000 bytes",
+        "FAIL bundle-budget cssRaw: 30814 / 25000 bytes"
+      ]
+    }
+  ]
+}

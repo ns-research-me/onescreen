@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-25T19:06:47.366Z",
+  "vercel": "https://onescreen-inky.vercel.app",
+  "pages": "https://ns-research-me.github.io/onescreen",
+  "summary": {
+    "total": 27,
+    "passed": 6,
+    "failed": 21
+  },
+  "checks": [
+    {
+      "name": "vercel.root.200",
+      "passed": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "vercel.root.csp",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.root.x-frame-options",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.root.nosniff",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.root.referrer-policy",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.root.permissions-policy",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.root.hsts",
+      "passed": true,
+      "detail": "max-age=63072000; includesubdomains; preload"
+    },
+    {
+      "name": "vercel.root.meta-csp-present",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.api.evil-origin-403",
+      "passed": false,
+      "detail": "status 200 acao=*"
+    },
+    {
+      "name": "vercel.api.pages-origin-exact",
+      "passed": false,
+      "detail": "status 200 acao=*"
+    },
+    {
+      "name": "vercel.api.no-wildcard",
+      "passed": false,
+      "detail": "*"
+    },
+    {
+      "name": "vercel.api.nosniff",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.api.vary-origin",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "vercel.api.unknown-param-400",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "vercel.api.duplicate-param-400",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "vercel.api.overlong-q-400",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "vercel.api.crlf-q-400",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "vercel.api.bad-country-400",
+      "passed": true,
+      "detail": "status 400"
+    },
+    {
+      "name": "vercel.api.error-no-detail",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pages.root.200",
+      "passed": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "pages.root.meta-csp",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "pages.root.no-google-fonts",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "pages.catalog.manifest-json-200",
+      "passed": false,
+      "detail": "status 404"
+    },
+    {
+      "name": "pages.catalog.bin-200",
+      "passed": false,
+      "detail": "status 404 bytes 9379"
+    },
+    {
+      "name": "pages.catalog.old-part-0-404",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "pages.catalog.old-manifest-js-404",
+      "passed": false,
+      "detail": "status 200"
+    },
+    {
+      "name": "pages.headers.limitation-documented",
+      "passed": true,
+      "detail": "x-frame-options=absent (host limitation) csp=absent (host limitation)"
+    }
+  ],
+  "note": "If failing against live, the deployment predates the hardening commit; redeploy Vercel + GitHub Pages and re-run."
+}

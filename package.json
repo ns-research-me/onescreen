@@ -7,17 +7,37 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:security": "vitest run security/tests",
+    "security:attack": "tsx security/attack-harness.mts",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
+    "verify:bundle": "node scripts/check-bundle-budget.mjs",
+    "verify:deploy": "node scripts/verify-deploy.mjs",
+    "audit:regime": "node scripts/audit-regime.mjs",
+    "audit": "node scripts/audit.mjs",
+    "audit:full": "node scripts/audit.mjs && npm run mutation && npm run meta-audit && npm run metrics",
+    "grammar-fuzz": "tsx security/grammar-fuzz.mts",
+    "mutation": "node security/mutation/run.mjs --suite round3",
+    "meta-audit": "node security/mutation/run.mjs --suite meta",
+    "soak": "tsx security/soak.mts",
+    "metrics": "node scripts/metrics.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.0",
+    "fast-check": "^5.0.1",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
     "typescript": "~5.8.0",
-    "vite": "^6.3.0"
+    "vite": "^6.3.0",
+    "vitest": "^5.1.2"
   }
 }

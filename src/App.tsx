@@ -2,29 +2,24 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Availability, Provider, Title } from './types'
 import { SERVICES, isOnMyServices, serviceForProvider } from './services'
 import { availabilityFor, loadCatalog, searchCatalog } from './catalog'
-import { CATALOG_COUNTRIES, COUNTRIES, countryName, detectCountry, flagEmoji } from './countries'
+import { CATALOG_COUNTRIES, COUNTRIES, countryName, detectCountry, flagEmoji, isSupportedCountry } from './countries'
 import { livePopular, liveSearch, liveSuggest, rankSuggestions, type Suggestion } from './live'
+import {
+  MAX_WATCHLIST_ITEMS,
+  clampQueryInput,
+  consumeStorageIssues,
+  loadCountry,
+  loadServices,
+  loadWatchlist,
+  sanitizePosterUrl,
+  sanitizeProviderUrl,
+  sanitizeTitle,
+  saveStored,
+} from './security'
 
 const LS_SERVICES = 'onescreen.services'
 const LS_WATCHLIST = 'onescreen.watchlist.v2'
 const LS_COUNTRY = 'onescreen.country'
-
-function load<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key)
-    return raw ? (JSON.parse(raw) as T) : fallback
-  } catch {
-    return fallback
-  }
-}
-
-function save(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
-  } catch {
-    /* storage unavailable */
-  }
-}
 
 const keyOf = (t: Title) => t.id
 
@@ -81,56 +76,78 @@ const Icon = {
 }
 
 export default function App() {
-  const [myServices, setMyServices] = useState<string[]>(() => load(LS_SERVICES, ['netflix', 'disney', 'prime']))
-  const [watchlist, setWatchlist] = useState<Title[]>(() => load(LS_WATCHLIST, []))
+  const [myServices, setMyServices] = useState<string[]>(() => loadServices())
+  const [watchlist, setWatchlist] = useState<Title[]>(() => loadWatchlist())
   const [query, setQuery] = useState('')
   const [catalog, setCatalog] = useState<Title[]>([])
-  const [country, setCountry] = useState<string>(() => load(LS_COUNTRY, detectCountry()))
+  const [country, setCountry] = useState<string>(() => loadCountry(undefined, detectCountry()))
   const [onlyMine, setOnlyMine] = useState(false)
   const [showAllServices, setShowAllServices] = useState(false)
   const [serviceFilter, setServiceFilter] = useState('')
   const [selected, setSelected] = useState<Title | null>(null)
   const [picked, setPicked] = useState<Title | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
-  // 'live' = /api/search answered; 'catalog' = live API unreachable here
-  // (e.g. GitHub Pages) so results come from the baked-in catalog.
-  const [dataSource, setDataSource] = useState<'live' | 'catalog' | null>(null)
+  const [storageNotice, setStorageNotice] = useState<string | null>(null)
+  // Separate loading flags avoid the trending/search effects overwriting each
+  // other (clearing a search must never leave the page stuck on skeletons, and
+  // a country switch must keep the trending skeleton until its fetch settles).
+  const [trendingLoading, setTrendingLoading] = useState(true)
+  const [searchLoading, setSearchLoading] = useState(false)
+  // Per-surface data sources: a live search fallback must not mislabel live
+  // trending (or vice versa) after the query is cleared.
+  const [trendingSource, setTrendingSource] = useState<'live' | 'catalog' | null>(null)
+  const [searchSource, setSearchSource] = useState<'live' | 'catalog' | null>(null)
   const [liveResults, setLiveResults] = useState<Title[] | null>(null)
   const [liveTrending, setLiveTrending] = useState<Title[] | null>(null)
   const watchlistRef = useRef<HTMLElement>(null)
   const catalogRequested = useRef(false)
 
-  useEffect(() => save(LS_SERVICES, myServices), [myServices])
-  useEffect(() => save(LS_WATCHLIST, watchlist), [watchlist])
-  useEffect(() => save(LS_COUNTRY, country), [country])
+  // Self-monitoring: surface recovered/corrupt/unavailable storage instead of
+  // silently discarding user state.
+  useEffect(() => {
+    if (consumeStorageIssues().length > 0) {
+      setStorageNotice('Some saved browser data was invalid or unavailable and has been reset safely.')
+    }
+  }, [])
+
+  const persist = (key: string, value: unknown) => {
+    if (!saveStored(key, value)) {
+      setStorageNotice('Browser storage is unavailable; changes will last for this session only.')
+    }
+  }
+  useEffect(() => persist(LS_SERVICES, myServices), [myServices])
+  useEffect(() => persist(LS_WATCHLIST, watchlist), [watchlist])
+  useEffect(() => persist(LS_COUNTRY, country), [country])
 
   const ensureCatalog = () => {
     if (catalogRequested.current) return
     catalogRequested.current = true
     loadCatalog()
       .then(setCatalog)
-      .catch(() => setError('Could not load the catalog. Check your connection and refresh.'))
+      .catch(() => {
+        catalogRequested.current = false
+        setError('Could not load the catalog. Check your connection and refresh.')
+      })
   }
 
   // Trending: live first, catalog fallback.
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
+    setTrendingLoading(true)
     livePopular(country)
       .then((titles) => {
         if (cancelled) return
         setLiveTrending(titles)
-        setDataSource('live')
+        setTrendingSource('live')
       })
       .catch(() => {
         if (cancelled) return
         setLiveTrending(null)
-        setDataSource('catalog')
+        setTrendingSource('catalog')
         ensureCatalog()
       })
       .finally(() => {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) setTrendingLoading(false)
       })
     return () => {
       cancelled = true
@@ -143,25 +160,27 @@ export default function App() {
     const q = query.trim()
     if (!q) {
       setLiveResults(null)
+      setSearchSource(null)
+      setSearchLoading(false)
       return
     }
     let cancelled = false
-    setLoading(true)
+    setSearchLoading(true)
     const timer = setTimeout(() => {
       liveSearch(q, country)
         .then((titles) => {
           if (cancelled) return
           setLiveResults(titles)
-          setDataSource('live')
+          setSearchSource('live')
         })
         .catch(() => {
           if (cancelled) return
           setLiveResults(null)
-          setDataSource('catalog')
+          setSearchSource('catalog')
           ensureCatalog()
         })
         .finally(() => {
-          if (!cancelled) setLoading(false)
+          if (!cancelled) setSearchLoading(false)
         })
     }, 350)
     return () => {
@@ -185,16 +204,31 @@ export default function App() {
   )
 
   const heroPosters = useMemo(
-    () => trending.filter((t) => t.posterUrl).slice(0, 14),
+    () =>
+      trending
+        .flatMap((t) => {
+          const src = sanitizePosterUrl(t.posterUrl)
+          return src ? [{ key: keyOf(t), src }] : []
+        })
+        .slice(0, 14),
     [trending],
   )
 
   const toggleService = (id: string) =>
-    setMyServices((prev) => (prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]))
+    setMyServices((prev) => {
+      if (prev.includes(id)) return prev.filter((s) => s !== id)
+      if (!SERVICES.some((s) => s.id === id) || prev.length >= SERVICES.length) return prev
+      return [...prev, id]
+    })
 
   const inWatchlist = (t: Title) => watchlist.some((w) => keyOf(w) === keyOf(t))
   const toggleWatchlist = (t: Title) =>
-    setWatchlist((prev) => (inWatchlist(t) ? prev.filter((w) => keyOf(w) !== keyOf(t)) : [...prev, t]))
+    setWatchlist((prev) => {
+      if (prev.some((w) => keyOf(w) === keyOf(t))) return prev.filter((w) => keyOf(w) !== keyOf(t))
+      const clean = sanitizeTitle(t)
+      if (!clean || prev.length >= MAX_WATCHLIST_ITEMS) return prev
+      return [...prev, clean]
+    })
 
   const pickForMe = () => {
     if (watchlist.length === 0) return
@@ -208,28 +242,35 @@ export default function App() {
   const pickSuggestion = (sug: Suggestion) => {
     // Open the title directly: fetch full live result (with offers) by name
     // and match the id; fall back to catalog copy, then to a plain search.
-    liveSearch(sug.name, country)
+    const safeName = clampQueryInput(sug.name).trim()
+    if (!safeName) return
+    liveSearch(safeName, country)
       .then((titles) => {
         const match = titles.find((t) => t.id === sug.id) ?? titles[0]
         if (match) {
           setSelected(match)
-          setDataSource('live')
-        } else setQuery(sug.name)
+          setSearchSource('live')
+        } else setQuery(safeName)
       })
       .catch(() => {
         const local = catalog.find((t) => t.id === sug.id)
         if (local) setSelected(local)
-        else setQuery(sug.name)
+        else setQuery(safeName)
       })
   }
 
+  const searching = query.trim().length > 0
+
   const shown = useMemo(() => {
-    const list = results ?? trending
+    // While a query is present, never substitute the trending wall for
+    // missing/pending search/catalog results.
+    const list = searching ? (results ?? []) : trending
     if (!onlyMine) return list
     return list.filter((t) => isOnMyServices(availabilityFor(t, country).stream, myServices))
-  }, [results, trending, onlyMine, country, myServices])
+  }, [results, trending, searching, onlyMine, country, myServices])
 
-  const searching = results !== null
+  const activeSource = searching ? searchSource : trendingSource
+  const loading = searching ? searchLoading : trendingLoading
 
   const PREVIEW_SERVICES = 14
   const visibleServices = useMemo(() => {
@@ -273,8 +314,8 @@ export default function App() {
       <main className="page">
         <section className="hero" aria-label="Introduction">
           <div className="hero-wall" aria-hidden="true">
-            {heroPosters.map((t) => (
-              <img key={keyOf(t)} src={t.posterUrl!} alt="" />
+            {heroPosters.map((p) => (
+              <img key={p.key} src={p.src} alt="" referrerPolicy="no-referrer" />
             ))}
           </div>
           <div className="hero-shade" aria-hidden="true" />
@@ -316,7 +357,8 @@ export default function App() {
                 type="search"
                 placeholder="Find a service…"
                 value={serviceFilter}
-                onChange={(e) => setServiceFilter(e.target.value)}
+                maxLength={60}
+                onChange={(e) => setServiceFilter(clampQueryInput(e.target.value, 60))}
                 aria-label="Filter services"
                 autoComplete="off"
               />
@@ -365,7 +407,13 @@ export default function App() {
           </div>
         )}
 
-        {dataSource === 'catalog' && (
+        {storageNotice && (
+          <div className="notice error" role="status">
+            {storageNotice}
+          </div>
+        )}
+
+        {activeSource === 'catalog' && (
           <div className="notice" role="status">
             Live search unavailable here — showing catalog results (a snapshot of popular titles).
             {!CATALOG_COUNTRIES.has(country) &&
@@ -378,7 +426,7 @@ export default function App() {
             <h2>{searching ? `Results for “${query.trim()}”` : 'Trending this week'}</h2>
             <span className="section-sub">
               {searching
-                ? `${shown.length} found${dataSource === 'live' ? ' · live results' : ''}`
+                ? `${shown.length} found${activeSource === 'live' ? ' · live results' : ''}`
                 : `Availability for ${countryName(country)}`}
             </span>
           </div>
@@ -398,7 +446,7 @@ export default function App() {
                 {onlyMine
                   ? `Nothing here streams on your selected services in ${countryName(country)}. Add more services or turn the filter off.`
                   : searching
-                    ? dataSource === 'live'
+                    ? activeSource === 'live'
                       ? `No results for “${query.trim()}”. Check the spelling or try another title.`
                       : 'Not in the catalog yet. Try another title — the catalog covers the most popular movies and shows.'
                     : 'Loading…'}
@@ -470,7 +518,7 @@ export default function App() {
           </span>
           <p>
             Availability data via JustWatch, shown for {countryName(country)}
-            {dataSource === 'live'
+            {activeSource === 'live'
               ? ', searched live on every query.'
               : ' from a catalog snapshot (live search needs the Vercel deployment).'}{' '}
             OneScreen never asks for your streaming passwords — watching always happens in the
@@ -495,8 +543,10 @@ export default function App() {
 }
 
 function Poster({ title }: { title: Title }) {
-  const url = title.posterUrl
-  if (url) return <img className="poster" src={url} alt={`${title.name} poster`} loading="lazy" />
+  const url = sanitizePosterUrl(title.posterUrl)
+  if (url) {
+    return <img className="poster" src={url} alt={`${title.name} poster`} loading="lazy" referrerPolicy="no-referrer" />
+  }
   return (
     <div className="poster poster-empty" aria-hidden="true">
       <span>{title.name}</span>
@@ -513,11 +563,11 @@ function ProviderBadges({ providers, myServices }: { providers: Provider[]; mySe
   })
   return (
     <div className="badges">
-      {sorted.slice(0, 3).map((p) => {
+      {sorted.slice(0, 3).map((p, i) => {
         const svc = serviceForProvider(p)
         const mine = svc !== undefined && myServices.includes(svc.id)
         return (
-          <span key={p.providerName} className={mine ? 'badge mine' : 'badge'} title={p.providerName}>
+          <span key={`${p.providerName}-${i}`} className={mine ? 'badge mine' : 'badge'} title={p.providerName}>
             <span className="badge-dot" style={{ background: svc?.color ?? '#666' }} />
             {svc?.name ?? p.providerName}
             {mine && Icon.check}
@@ -590,10 +640,12 @@ function ProviderRow({ label, providers, myServices }: { label: string; provider
     <div className="provider-row">
       <span className="provider-label">{label}</span>
       <div className="badges">
-        {providers.map((p) => {
+        {providers.map((p, i) => {
           const svc = serviceForProvider(p)
           const mine = svc !== undefined && myServices.includes(svc.id)
-          const href = p.url ?? svc?.homeUrl
+          // Defense in depth: sanitize again at render time even though
+          // every ingestion path already validated the URL.
+          const href = sanitizeProviderUrl(p.url) ?? sanitizeProviderUrl(svc?.homeUrl)
           const inner = (
             <>
               <span className="badge-dot" style={{ background: svc?.color ?? '#666' }} />
@@ -603,16 +655,17 @@ function ProviderRow({ label, providers, myServices }: { label: string; provider
           )
           return href ? (
             <a
-              key={p.providerName}
+              key={`${p.providerName}-${i}`}
               className={mine ? 'badge badge-lg mine' : 'badge badge-lg'}
               href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer nofollow"
+              referrerPolicy="no-referrer"
             >
               {inner}
             </a>
           ) : (
-            <span key={p.providerName} className="badge badge-lg">
+            <span key={`${p.providerName}-${i}`} className="badge badge-lg">
               {inner}
             </span>
           )
@@ -639,20 +692,32 @@ function Detail({
   onToggleWatchlist: () => void
   onClose: () => void
 }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+
+  // Mount-only effect: Escape closes via the latest callback ref (no listener
+  // churn from inline onClose props), focus moves into the dialog and is
+  // restored to the opener on close.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current()
+    }
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      if (previous && previous.isConnected) previous.focus()
     }
-  }, [onClose])
+  }, [])
 
   return (
-    <div className="overlay" onClick={onClose}>
+    <div className="overlay" onClick={() => onCloseRef.current()}>
       <div className="detail" role="dialog" aria-modal="true" aria-label={title.name} onClick={(e) => e.stopPropagation()}>
-        <button className="detail-close" onClick={onClose} aria-label="Close">
+        <button ref={closeRef} className="detail-close" onClick={() => onCloseRef.current()} aria-label="Close">
           {Icon.close}
         </button>
         <div className="detail-head">
@@ -682,7 +747,8 @@ function Detail({
                   `${title.name} ${title.year} official trailer`,
                 )}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                referrerPolicy="no-referrer"
               >
                 {Icon.play} Watch trailer
               </a>
@@ -760,12 +826,14 @@ function SearchBox({
 
   useEffect(() => {
     const q = query.trim()
+    // Invalidate any in-flight suggestion response on every query/country
+    // change, including clearing the box or dropping to one character.
+    const id = ++requestId.current
     if (q.length < 2) {
       setSuggestions([])
       setOpen(false)
       return
     }
-    const id = ++requestId.current
     const timer = setTimeout(() => {
       liveSuggest(q, country)
         .then((list) => {
@@ -804,7 +872,7 @@ function SearchBox({
 
   const choose = (s: Suggestion) => {
     setOpen(false)
-    setQuery(s.name)
+    setQuery(clampQueryInput(s.name))
     onPick(s)
   }
 
@@ -831,7 +899,8 @@ function SearchBox({
         type="search"
         placeholder="Search movies & shows"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        maxLength={100}
+        onChange={(e) => setQuery(clampQueryInput(e.target.value))}
         onFocus={() => suggestions.length > 0 && setOpen(true)}
         onKeyDown={onKeyDown}
         aria-label="Search titles"
@@ -848,40 +917,43 @@ function SearchBox({
       )}
       {open && suggestions.length > 0 && (
         <ul className="suggest" id="search-suggestions" role="listbox" aria-label="Search suggestions">
-          {suggestions.map((s, i) => (
-            <li key={s.id} id={`suggestion-${i}`} role="option" aria-selected={i === active}>
-              <button
-                className={i === active ? 'suggest-item active' : 'suggest-item'}
-                onMouseEnter={() => setActive(i)}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => choose(s)}
-              >
-                {s.posterUrl ? (
-                  <img className="suggest-poster" src={s.posterUrl} alt="" loading="lazy" />
-                ) : (
-                  <span className="suggest-poster suggest-poster-empty" aria-hidden="true" />
-                )}
-                <span className="suggest-text">
-                  <span className="suggest-name">
-                    <Highlight text={s.name} query={query} />
+          {suggestions.map((s, i) => {
+            const poster = sanitizePosterUrl(s.posterUrl)
+            return (
+              <li key={`${s.id}-${i}`} id={`suggestion-${i}`} role="option" aria-selected={i === active}>
+                <button
+                  className={i === active ? 'suggest-item active' : 'suggest-item'}
+                  onMouseEnter={() => setActive(i)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => choose(s)}
+                >
+                  {poster ? (
+                    <img className="suggest-poster" src={poster} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span className="suggest-poster suggest-poster-empty" aria-hidden="true" />
+                  )}
+                  <span className="suggest-text">
+                    <span className="suggest-name">
+                      <Highlight text={s.name} query={query} />
+                    </span>
+                    <span className="suggest-meta">
+                      {s.year}
+                      {s.year && <span className="meta-dot" />}
+                      {s.type === 'movie' ? 'Movie' : 'TV series'}
+                      {s.rating && (
+                        <>
+                          <span className="meta-dot" />
+                          <span className="suggest-rating">
+                            {Icon.star} {s.rating.toFixed(1)}
+                          </span>
+                        </>
+                      )}
+                    </span>
                   </span>
-                  <span className="suggest-meta">
-                    {s.year}
-                    {s.year && <span className="meta-dot" />}
-                    {s.type === 'movie' ? 'Movie' : 'TV series'}
-                    {s.rating && (
-                      <>
-                        <span className="meta-dot" />
-                        <span className="suggest-rating">
-                          {Icon.star} {s.rating.toFixed(1)}
-                        </span>
-                      </>
-                    )}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>
@@ -925,7 +997,7 @@ function CountryPicker({
   const pinned = COUNTRIES.find((c) => c.code === detected)
 
   const choose = (code: string) => {
-    setCountry(code)
+    if (isSupportedCountry(code)) setCountry(code)
     setOpen(false)
   }
 
@@ -968,7 +1040,8 @@ function CountryPicker({
               type="search"
               placeholder="Search countries"
               value={filter}
-              onChange={(e) => setFilter(e.target.value)}
+              maxLength={60}
+              onChange={(e) => setFilter(clampQueryInput(e.target.value, 60))}
               onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
               aria-label="Search countries"
               autoComplete="off"
